@@ -133,7 +133,8 @@ export class SybiothRuntime extends EventEmitter {
     // Alignment check
     const alignmentResult = this.alignment.check(task);
     if (!alignmentResult.passed) {
-      this.logger.warn(`Alignment violation: ${alignmentResult.violations.map((v) => v.constraintType).join(', ')}`);
+      const violationTypes = alignmentResult.violations.map((v) => v.constraintType).join(', ');
+      this.logger.warn(`Alignment violation: ${violationTypes}`);
       return { allowed: false };
     }
 
